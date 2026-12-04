@@ -57,9 +57,15 @@ riskAcceptance:
 
 additionalGates: []
 
-# Squad reduzida: PO, TL e DEV (spec 7.4)
-reducedSquads:
-  checkout: { approvers: [github:gabrielmissio, github:missiodev, github:PedroLeale] }
+# Squad de par: PO e FDE, com revisor de engenharia de fora (spec 7.4). Antes era squad reduzida de três pessoas.
+# Declarada pelo quórum próprio da spec 7.4 (liderança do produto + Platform + revisor de fora), sem Security.
+reducedSquads: {}
+pairSquads:
+  checkout:
+    approvers: [github:gabrielmissio, github:missiodev]
+    po: github:gabrielmissio
+    fde: github:missiodev
+    outsideReviewers: [github:PedroLeale]
 reducedSquadPolicy:
   maxApprovers: 3
   auditRate: 0.2
